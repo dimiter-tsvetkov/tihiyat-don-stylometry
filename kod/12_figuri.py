@@ -11,7 +11,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.spines.
 SINYO, CHERVENO, SIVO = '#1f6f78', '#b5482f', '#8a8f94'
 tab = lambda f: list(csv.reader(open(os.path.join(IZHOD, f), encoding='utf-8-sig')))
 red = lambda f, t, r: next([float(x) for x in q[2].split()] for q in tab(f) if q[0] == t and q[1] == r)
-zap = lambda x, z=2: f'{x:.{z}f}'.replace('.', ',')
+zap = lambda x, z=2: f'{x:.{z}f}'
 
 
 def zapazi(fig, ime): fig.savefig(os.path.join(IZHOD, ime)); plt.close(fig); print('записана', ime)
@@ -39,7 +39,7 @@ for a, b, k in zip([0] + gr, gr + [421.3], (1, 2, 3, 4)): A[0].text((a + b) / 2,
 A[2].set_xlabel('Среда на прозореца от началото на романа, хиляди думи'); fig.tight_layout(); h, l = A[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', bbox_to_anchor=(.5, -.045), ncol=2, frameon=False); zapazi(fig, 'figura_2.png')
 
 # --- фигура 3
-v = red('5_vreme.csv', 'Таблица 19', '500 думи'); im = ['Ранни разкази (1923–1928)', '„Тихият Дон“, книга 1 (1928)', '„Тихият Дон“, книга 2 (1928)', '„Тихият Дон“, книга 3 (1929–1932)', '„Поднятая целина“, книга 1 (1932)', '„Тихият Дон“, книга 4 (1937–1940)', '„Они сражались за Родину“ (1943–1969)', '„Поднятая целина“, книга 2 (1959–1960)']
+v = red('5_vreme.csv', 'Таблица 19', '500 думи'); im = ['Ранни разкази (1924–1928)', '„Тихият Дон“, книга 1 (1928)', '„Тихият Дон“, книга 2 (1928)', '„Тихият Дон“, книга 3 (1929–1932)', '„Поднятая целина“, книга 1 (1932)', '„Тихият Дон“, книга 4 (1937–1940)', '„Они сражались за Родину“ (1943–1969)', '„Поднятая целина“, книга 2 (1959–1960)']
 fig, ax = plt.subplots(figsize=(7, 3)); y = np.arange(8)[::-1]; t = np.array(['Тихият' in s for s in im]); ax.hlines(y, 0, v, color='#d5d8da', lw=1.2, zorder=1)
 ax.scatter(np.array(v)[t], y[t], s=55, color=SINYO, zorder=3, label='„Тихият Дон“'); ax.scatter(np.array(v)[~t], y[~t], s=50, color=SIVO, marker='s', zorder=3, label='другите творби на Шолохов')
 for a, b in zip(v, y): ax.text(a + .025, b, zap(a), va='center', fontsize=8)
