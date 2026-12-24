@@ -4,7 +4,7 @@ import csv, glob, os, re, subprocess, sys, time
 
 KOD = os.path.dirname(os.path.abspath(__file__))
 IZHOD = os.environ.get('IZHOD') or os.path.join(KOD, 'rezultati')
-SKRIPTOVE = ['1_osnoven', '2_razshiren', '3_krasnushkin', '4_oktyabr', '5_vreme', '6_proverki', '7_dopalnitelni', '8_obemi', '9_zaemki', '10_prozorci', '11_drugi', '12_figuri', '13_serafimovich', '14_knigi_3_4', '15_rakopis', '17_gi_povtoreniya', '18_nevronen']
+SKRIPTOVE = ['1_osnoven', '2_razshiren', '3_krasnushkin', '4_oktyabr', '5_vreme', '6_proverki', '7_dopalnitelni', '8_obemi', '9_zaemki', '10_prozorci', '11_drugi', '12_figuri', '13_serafimovich', '14_knigi_3_4', '15_rakopis', '17_gi_povtoreniya', '18_nevronen', '19_statiya']
 
 
 def pusni(ime, tiho=False):

@@ -12,8 +12,10 @@ VEK = np.load(p[0]); osn, rom, vs = cheti('osnoven'), cheti('roman'), razshiren(
 
 
 def otnesi(E, y, tr, te):
-    """Стандартизиране и логистична регресия, само върху текстовете за обучение."""
-    sc = StandardScaler().fit(E[tr]); m = LogisticRegression(C=1, class_weight='balanced', max_iter=5000).fit(sc.transform(E[tr]), y[tr])
+    """Стандартизиране и логистична регресия, само върху текстовете за обучение.
+
+    Решението се търси до висока точност, за да не зависи резултатът от компютъра и от броя на ядрата."""
+    sc = StandardScaler().fit(E[tr]); m = LogisticRegression(C=1, class_weight='balanced', max_iter=100000, tol=1e-9).fit(sc.transform(E[tr]), y[tr])
     return m.predict(sc.transform(E[te]))
 
 
@@ -36,7 +38,7 @@ def romanat(ime, E, K, tr, T):
 
 
 # --- основен корпус
-K = Korpus(osn + rom, imena('osnoven')); E = VEK['osnoven']; n = len(osn); I = np.arange(n); T = np.arange(n, n + len(rom)); bezr = lambda J: J[K.proizv[J] != 'ранни']
+K = Korpus(osn + rom, imena('osnoven')); E = VEK['osnoven'].astype(np.float64); n = len(osn); I = np.arange(n); T = np.arange(n, n + len(rom)); bezr = lambda J: J[K.proizv[J] != 'ранни']
 izpitaj('двама автори', E, K, gunki(K, I[np.isin(K.y[I], AVTORI[:2])]), AVTORI[:2])
 izpitaj('основен корпус', E, K, gunki(K, I), AVTORI)
 romanat('романът, основен', E, K, I, T); romanat('романът, основен без разказите', E, K, bezr(I), T)
@@ -44,7 +46,7 @@ dva = I[np.isin(K.y[I], AVTORI[:2])]; romanat('романът, само Шоло
 R = I[K.proizv[I] == 'ранни']; sveri(TAB, 'ранните разкази, скрити, основен', broene(otnesi(E, K.y, bezr(I), R)))
 
 # --- разширен корпус
-K = Korpus(vs + rom, imena('razshiren')); E = VEK['razshiren']; n = len(vs); I = np.arange(n); T = np.arange(n, n + len(rom)); old = I[:len(osn)]
+K = Korpus(vs + rom, imena('razshiren')); E = VEK['razshiren'].astype(np.float64); n = len(vs); I = np.arange(n); T = np.arange(n, n + len(rom)); old = I[:len(osn)]
 N, k0 = {}, len(osn)
 for a, f in DOBAVKI.items(): d = len(cheti(f)); N[a] = np.arange(k0, k0 + d); k0 += d
 F = [(te, np.r_[tr, I[len(osn):]]) for te, tr in gunki(K, old, celi=True)]; blk = np.full(len(K.y), -1)      # същите групи като за таблица 13
