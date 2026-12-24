@@ -22,6 +22,10 @@ S = klasificirai(K, I, T, AVTORI)[1]['Ш']
 for m, (d, p) in R.items():
     sveri('Фигура 2', f'{m}: отнесени към Шолохов, към Крюков, всички прозорци', [int((p == 'Ш').sum()), int((p == 'К').sum()), len(T)]); sveri('Фигура 2', f'{m}: най-малко и най-голямо предимство', [round(float(d.min()), 2), round(float(d.max()), 2)])
 sveri('Фигура 2', 'General Imposters: над 0,8, всички прозорци', [int((S > .8).sum()), len(T)])
+# същите прозорци при другите сравнения: отнесени към Крюков
+for red, vs, ime, bez in (('основен корпус, без разказите', al, 'osnoven', True), ('разширен корпус, с разказите', razshiren(), 'razshiren', False), ('разширен корпус, без разказите', razshiren(), 'razshiren', True)):
+    Q = Korpus(vs + w, imena(ime)); a = len(vs); J = np.arange(a); J = J[Q.proizv[J] != 'ранни'] if bez else J
+    sveri('Фигура 2', f'граматика, {red}: към Крюков, всички прозорци', [int((klasificirai(Q, J, np.arange(a, len(Q.y)), AVTORI, opiti=1)[0]['граматика'] == 'К').sum()), len(T)])
 zapishi('10_prozorci')
 with open(os.path.join(IZHOD, 'figura_2.csv'), 'w', newline='', encoding='utf-8-sig') as f:
     c = csv.writer(f); c.writerow(['начало (думи)', 'книга', 'n-грами', 'граматика', 'General Imposters'])
